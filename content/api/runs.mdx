@@ -140,6 +140,9 @@ what it was pointed at:
   type={{
     scan_type: { type: "string", description: "`blackbox` or `whitebox`." },
     target_summary: { type: "object", description: "`{ values: string[], total_count: number }` — up to two target values for display, plus the true count." },
+    pentests: { type: "number", description: "How many pentests it used from your plan." },
+    application_name: { type: "string | null", description: "The asset it tested." },
+    findings: { type: "object", description: "How many findings it proved, by severity. Severities with none are left out." },
   }}
 />
 
