@@ -5,7 +5,7 @@ description: Startup, Teams and Enterprise, what each includes, and how plan cha
 
 Vulnix is sold as two things: **pentests** and **PR reviews**. Every plan includes a number of each
 every month, and there is nothing else to buy on top. You always know what a pentest costs before
-you start it, because it costs one pentest from your plan.
+you start it, because the wizard shows the number before you launch.
 
 ## Plans
 
@@ -35,7 +35,7 @@ pull requests, scheduled pentests, the API, MCP, webhooks, Jira and Slack.
 <TypeTable
   type={{
     pentest: {
-      description: "Blackbox or whitebox, it counts the same. Every pentest runs at full depth. It is taken from your plan when you launch it. A run that fails or that you stop is not given back; contact support if a run failed because of a problem on our side.",
+      description: "Blackbox or whitebox, it counts the same. One pentest covers up to five targets, and every five more use another one. Every pentest runs at full depth. It is taken from your plan when you launch it. A run that fails or that you stop is not given back; contact support if a run failed because of a problem on our side.",
       type: "1 pentest",
     },
     pr_review: {
@@ -48,6 +48,22 @@ pull requests, scheduled pentests, the API, MCP, webhooks, Jira and Slack.
     },
   }}
 />
+
+## How targets are counted
+
+You can test a whole asset or only some of its targets. Only targets you added and verified count;
+subdomains Vulnix discovers on its own never do.
+
+| Targets | Pentests used |
+|---|---|
+| 1 to 5 | 1 |
+| 6 to 10 | 2 |
+| 11 to 15 | 3 |
+
+A domain, a subdomain or an IP range of up to 16 addresses is one target. A larger range counts as one
+target for every 16 addresses, so a `/24` is 16 targets. An uploaded API spec and a connected repository add
+nothing. It is one run with one report, however many targets it has. A scheduled pentest of a whole asset is counted each time it starts, and you are told when the
+number goes up.
 
 <Callout title="Choosing a plan">
   You pick a plan while you set up your workspace, after adding your first target, and pay through

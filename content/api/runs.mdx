@@ -49,6 +49,7 @@ forever.
 <TypeTable
   type={{
     idempotency_key: { type: "string", required: true, description: "8–128 characters, `[A-Za-z0-9_-]` only. Required." },
+    expected_pentests: { type: "number", description: "The scope's `pentests`. Required when it is more than one; a different number is refused with `409 pentest_price_not_confirmed`, and nothing is charged." },
     test_user_selections: { type: "array", description: "Credentials for the agent to authenticate with, as `{ domain_id, test_user_id }` objects. See [test users](/api/domains#test-users)." },
     custom_headers: { type: "array", description: "Headers sent with every request the agent makes, as `{ name, value }` objects. Use for a staging bypass header or an API key." },
   }}

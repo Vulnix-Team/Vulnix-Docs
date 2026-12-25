@@ -17,6 +17,11 @@ when. A [run](/api/runs) always executes against one scope, so a scope is what y
     scan_type: { type: "string", description: "`blackbox` (test a running target) or `whitebox` (also read the source)." },
     scan_mode: { type: "string", description: "Always `deep`: every pentest runs at full depth, on every plan. Not settable." },
     targets: { type: "array", description: "What will be tested. See below." },
+    application_id: { type: "string | null", description: "The asset the targets were chosen from." },
+    covers_application: { type: "boolean", description: "True when the scope tests the whole asset: its verified targets at launch." },
+    pentests: { type: "number", description: "How many pentests a launch would use from your plan now." },
+    target_units: { type: "number", description: "How many targets that is based on. Large IP ranges count as several." },
+    targets_per_pentest: { type: "number", description: "How many targets one pentest covers (5)." },
     surfaces: { type: "array", description: "Hosts discovered around the targets, and whether each may be touched." },
     repository_id: { type: "string | null", description: "Source repository. Required for `whitebox`." },
     context_text: { type: "string | null", description: "Free-text briefing handed to the agent." },
@@ -65,6 +70,23 @@ curl -X POST https://api.vulnix.dev/scopes \
   "status": "draft"
 }
 ```
+
+## Choose what to test
+
+`PUT /scopes/{scope_id}/targets` · scope `scopes:write` · role `admin`
+
+Replaces the scope's targets with ones from an asset. Send `domain_ids` for some of its targets, or `null` for the
+whole asset. The answer carries `pentests`, the number to pass as `expected_pentests` when you start the run.
+
+```bash
+curl -X PUT https://api.vulnix.dev/scopes/$SCOPE_ID/targets \
+  -H "Authorization: Bearer $VULNIX_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"application_id": "01M2NMSFVBHZTYR842YNP45TF3", "domain_ids": null}'
+```
+
+While a run of the scope is queued or running this is refused with `409 scope_in_use`.
+`POST /scopes/{scope_id}/copy` makes a new draft with the same settings and targets, to test again.
 
 ## List scopes
 
