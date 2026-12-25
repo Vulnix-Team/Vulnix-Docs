@@ -160,7 +160,8 @@ A target is one thing to test. It must be verified before a run can use it.
 ```
 
 Adding a target for a host you have not registered creates the [domain](/api/domains) record
-too, which is why a `domain_id` comes back. An unrecognized `target_type` or value returns
+too, which is why a `domain_id` comes back. It goes into the asset that already holds its root domain,
+else the asset this scope tests, else your first one. An unrecognized `target_type` or value returns
 `422 invalid_scope_target`.
 
 ### Verify a target

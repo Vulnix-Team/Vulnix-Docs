@@ -37,8 +37,11 @@ you never have to build the record strings yourself.
   type={{
     target_type: { type: "string", required: true, description: "`domain`, `subdomain`, or `ip_range`." },
     value: { type: "string", required: true, description: "The host or range." },
+    application_id: { type: "string", description: "The asset it goes into. Without it, the domain joins the asset that already holds its root domain, or your first asset." },
   }}
 />
+
+Every domain belongs to an asset. The response's `application_id` says which one.
 
 ```bash
 curl -X POST https://api.vulnix.dev/domains \
@@ -61,7 +64,8 @@ curl -X POST https://api.vulnix.dev/domains \
   "verification_file_path": "/.well-known/vulnix-verify-86b64bbb2b229da31a35e9f3f63253b7.txt",
   "verification_meta_tag": "<meta name=\"vulnix-verification\" content=\"86b64bbb2b229da31a35e9f3f63253b7\">",
   "finding_count": null,
-  "last_tested_at": null
+  "last_tested_at": null,
+  "application_id": "01M2NMSFVBHZTYR842YNP45TF3"
 }
 ```
 
