@@ -6,6 +6,15 @@ description: Every option available when configuring a pentest, and what each on
 Scope is defined once when you create it and reused by every run against that target. This page
 covers every option the wizard exposes.
 
+## What is tested
+
+Choose one of your assets, then test all of it or only some of its targets, even just one. Only targets
+you added and verified are tested. Hosts the agent discovers on its own never count toward the price.
+
+Every five targets use one pentest, and you get one report for all of them. The wizard shows the number
+before you start. An IP range of up to 16 addresses counts as one target; a larger one counts as one for
+every 16 addresses.
+
 ## Scan depth
 
 Every pentest runs at the deepest pass Vulnix makes, on every plan. There is no quick or standard mode to choose.
@@ -29,7 +38,8 @@ across every pentest, use [Knowledge](/concepts/knowledge) instead of retyping i
 
 When you first define a scope, Vulnix crawls the target's homepage for links and suggests up to
 30 candidate surfaces — a starting point you can prune or extend, not a fixed list you're stuck
-with.
+with. For each one choose **Allowed**, **Reach only** (opened when the app needs it, not a target) or
+**Leave alone** (our proxy refuses web requests to it).
 
 ## Authenticated testing
 

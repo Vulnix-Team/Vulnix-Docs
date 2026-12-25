@@ -86,6 +86,10 @@ curl -X PUT https://api.vulnix.dev/scopes/$SCOPE_ID/targets \
 ```
 
 While a run of the scope is queued or running this is refused with `409 scope_in_use`.
+Once a pentest has used a scope, its targets stay as they were, so the pentest keeps saying what it tested. The
+response's `id` is then a new scope with your choice, and the schedule if there was one: continue with that `id`.
+Adding or removing a single target on a used scope returns `409 scope_in_use`.
+
 `POST /scopes/{scope_id}/copy` makes a new draft with the same settings and targets, to test again.
 
 ## List scopes
