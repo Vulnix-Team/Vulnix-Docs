@@ -41,7 +41,8 @@ you never have to build the record strings yourself.
   }}
 />
 
-Every domain belongs to an asset. The response's `application_id` says which one.
+Every domain belongs to an asset. The response's `application_id` says which one. A workspace with no
+asset yet gets `409 application_required`: create the first one in the console, on **Assets**.
 
 ```bash
 curl -X POST https://api.vulnix.dev/domains \
