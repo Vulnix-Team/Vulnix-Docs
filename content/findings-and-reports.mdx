@@ -92,11 +92,23 @@ already applied — a manual, per-finding action, not automatic.
 
 ## Reports
 
-Every run produces a PDF report you can download from `/reports`: a shareable, human-readable document for
-stakeholders, with the findings, the steps to reproduce each one and how to fix it.
+Open a pentest that has ended and press **Report** for the full PDF: every finding, the steps to reproduce
+it and how to fix it. The arrow beside the button has the other files:
 
-### Comparing runs over time
+- **Executive summary**: two or three pages for management, without technical detail.
+- **Assessment letter**: one page for a customer or an auditor.
+- **Retest report**: each finding, and what Validate Fix said about it.
+- **Findings as CSV**: one row for each finding.
 
-`/reports/compare` diffs findings across two runs of the same scope — the fastest way to show a
-stakeholder real remediation progress between two points in time, rather than re-reading two
-separate reports side by side.
+They are all made from the same results, so their numbers agree. A pentest that was stopped or failed has them
+too, but they only cover what was reached.
+
+### What changed between two pentests
+
+Press **Compare** on a pentest to put it next to another one. It starts on the last pentest of the same
+targets, and shows what is new, what is still there, and what was not found again.
+
+"Not found again" is not a promise that something is fixed. Run **Validate Fix** on the finding to be sure.
+When the two pentests covered different targets, or one did not finish, the page says so.
+
+**Report with changes** downloads the later pentest's report with a section on what changed.
