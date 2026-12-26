@@ -172,7 +172,8 @@ three allowed returns `422 invalid_request`.
 
 `POST /repositories/{repository_id}/revoke` · scope `repositories:write` · role `admin`
 
-Stops all review activity and drops stored access. Returns the repository object with `status`
+Stops all review activity on this repository. Your other repositories stay connected; revoking the
+last one also uninstalls the GitHub App. Returns the repository object with `status`
 of `revoked`. Revoking one already revoked returns `409 repository_already_revoked`.
 
 Findings and PR reviews produced while it was connected are kept — revoking ends future access,
