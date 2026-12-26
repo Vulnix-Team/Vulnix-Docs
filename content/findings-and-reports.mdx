@@ -32,7 +32,7 @@ Every finding carries the same core shape, regardless of scan type:
       type: "string",
     },
     status: {
-      description: "open, fixed, snoozed, or risk-accepted",
+      description: "open, in progress, fixed, or ignored. An accepted risk is recorded beside it",
       type: "string",
     },
   }}
@@ -47,16 +47,23 @@ Every finding carries the same core shape, regardless of scan type:
 
 ### Triage
 
-Findings land on the **Findings** page, filterable by severity and status, with free-text search and
-repo/domain filters. Update a finding's status inline as your team works through it.
+Findings land on the **Findings** page. The top of it shows what is left to fix by severity, how much is
+fixed, and what is overdue. Work on the **board**, where you drag a card from one status to the next, or in the
+**list**, where you sort and move several at once. Filter by severity, asset or owner, and search a title, an
+address, a file or a CVE.
+
+Give a finding an owner and they get a notification. Each one has a fix-by date set by its severity, which
+an admin changes in **Settings > Findings policy**.
 
 </Step>
 <Step>
 
-### Resolve, snooze, or accept the risk
+### Fix it, ignore it, or accept the risk
 
-Mark a finding **fixed** once you've addressed it, **snooze** it to revisit later, or formally
-**accept the risk** — every one of these actions is audited: who, and when.
+Mark a finding **fixed** once you've addressed it, or **ignore** it when it is a false positive or out of
+scope. **Accept the risk** when you know about it and choose to live with it: the finding keeps its status and
+stays in your reports, but it has no fix-by date and is not re-tested until you take that back. Each of these is
+audited: who, and when.
 
 </Step>
 <Step>

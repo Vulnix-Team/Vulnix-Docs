@@ -16,7 +16,7 @@ A **finding** is one vulnerability the agent confirmed. Findings come from a [ru
     rule_id: { type: "string | null", description: "Stable identifier for the class of vulnerability. Use this to deduplicate across runs." },
     title: { type: "string", description: "Short human summary." },
     severity: { type: "string", description: "`critical`, `high`, `medium`, `low`, or `info`." },
-    status: { type: "string", description: "`open`, `in_progress`, `snoozed`, `fixed`, or `ignored`." },
+    status: { type: "string", description: "`open`, `in_progress`, `fixed`, or `ignored`." },
     description: { type: "string", description: "What the vulnerability is and why it matters." },
     cvss: { type: "number | null", description: "CVSS base score when one applies." },
     poc_reference: { type: "string | null", description: "Pointer to the stored proof of concept." },
@@ -103,7 +103,7 @@ The finding object plus its re-test history:
 <TypeTable
   type={{
     status: { type: "string", description: "One of `open`, `in_progress`, `snoozed`, `fixed`, `ignored`." },
-    accepted_risk: { type: "boolean", description: "Must be `true` when set. Records who accepted and when." },
+    accepted_risk: { type: "boolean", description: "`true` accepts the risk and records who and when. `false` takes it back." },
   }}
 />
 
