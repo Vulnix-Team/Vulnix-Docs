@@ -34,8 +34,7 @@ domain or repository of any asset. You can mix them.
 
 **The agent starts.** Vulnix builds an isolated testing environment for the chat, which can take a
 few minutes the first time, and the agent gets to work. There is no plan to approve first. A
-question or a greeting just gets an answer. If the agent needs a decision from you, it asks in the
-conversation and waits.
+question or a greeting just gets an answer.
 
 </Step>
 
@@ -67,6 +66,16 @@ goes straight to the agent. Two things to expect:
   long step can make it a minute or two. The message shows as queued until the agent takes it.
 - **Stop is the real interrupt.** If you want the agent to drop what it's doing, use Stop rather
   than sending another message. Its work so far is kept, and your next message brings it back.
+
+## When an agent needs you
+
+A chat can have several agents at work. When one of them needs a decision, a code or a CAPTCHA solved, it
+asks in the conversation, and **only that agent waits**. The others keep testing.
+
+- Each request is its own card with the name of the agent that asked. Answer on the card and your answer
+  goes to that agent, even when several ask at once.
+- A line above the message box tells you who needs you. **Show** takes you to each card in turn.
+- The message box always talks to the main agent.
 
 ## Quicker ways to ask
 
@@ -184,7 +193,8 @@ For context that stays true across every chat and every pentest, use
 
 ## Idle chats and resuming
 
-A chat that nobody is using has its testing environment torn down after about three minutes. The
+A chat with no agent at work has its testing environment torn down after about three minutes without a
+message from you, or ten while an agent waits for you in its browser. The
 conversation, the findings and the agent's working directory are all kept — sending another
 message brings it back and the agent remembers where it was.
 
