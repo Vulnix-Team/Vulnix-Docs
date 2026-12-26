@@ -7,7 +7,8 @@ The free-text context and reference documents on a scope apply to one pentest. K
 version that sticks: you write something once, and every run it applies to starts already knowing
 it.
 
-Find it under **Knowledge** in the sidebar.
+Find it under **Knowledge** in the sidebar. Open an entry to read it in full, change it or delete it.
+Only an owner or an admin can add, change or delete one; everyone in the workspace can read them.
 
 ## What belongs here
 
@@ -16,38 +17,37 @@ outside, and that will still be true next month. Each entry has a type:
 
 <TypeTable
   type={{
-    "Business Logic": {
+    "Business logic": {
       description: "Rules your application enforces that look arbitrary from outside — limits, approval chains, state machines.",
       type: "e.g. withdrawals capped at one per 24h",
     },
-    "Critical Assets": {
+    "Critical assets": {
       description: "What actually matters if it breaks, so testing effort goes there first.",
       type: "e.g. the payments service",
     },
-    "Testing Rules": {
+    "Testing rules": {
       description: "Constraints on how the agent should behave against your systems.",
       type: "e.g. don't brute-force login, the WAF bans the IP",
     },
-    "Tech Stack": {
+    "Tech stack": {
       description: "Framework, hosting, and auth model — what the agent would otherwise spend a run inferring.",
       type: "e.g. Rails 7, sessions in Redis",
     },
-    "Accepted Risks": {
+    "Accepted risks": {
       description: "Things you already know about and have signed off on.",
       type: "e.g. self-XSS in the admin notes field",
     },
   }}
 />
 
-Accepted Risks is the one people skip and shouldn't. Without it, every run re-discovers and
+Accepted risks is the one people skip and shouldn't. Without it, every run re-discovers and
 re-reports the same finding you already decided to live with.
 
 ## Scope
 
 An entry can apply to specific domains and repositories, or to everything.
 
-Leave the scope empty and it applies to every pentest in your workspace — that's the right choice
-for facts about your organization ("all our APIs require a tenant header"). Pick targets when the
+Choose **Every pentest** and it applies to your whole workspace. That's the right choice for facts about your organization ("all our APIs require a tenant header"). Choose **Only some targets** when the
 fact is about one application and would be wrong or noisy applied to the others.
 
 <Callout title="There is no step for this in the pentest wizard">
@@ -58,7 +58,7 @@ fact is about one application and would be wrong or noisy applied to the others.
 
 ## What Vulnix learns on its own
 
-The **Learned** tab is the other half: as the agent tests, it takes notes, and the ones describing
+The **Learned by the agent** list is the other half: as the agent tests, it takes notes, and the ones describing
 your application rather than the run in progress are kept when the run finishes. Over several
 pentests this builds up an understanding of your system that carries into every later run.
 
@@ -67,7 +67,7 @@ one in place would make the page claim something no run concluded. If one is wro
 true, delete it. A wrong entry is worth removing promptly, because it steers every run after it.
 
 <Callout type="warn" title="Pentests only, for now">
-  PR reviews don't yet contribute to the Learned tab. Only pentests do.
+  PR reviews don't yet contribute to what the agent learns. Only pentests do.
 </Callout>
 
 ## How it reaches the agent
