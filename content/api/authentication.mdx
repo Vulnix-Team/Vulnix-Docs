@@ -66,9 +66,9 @@ nobody remembered existed.
 
 ## Personal and service tokens
 
-A **personal** token belongs to you. Only you can see it or revoke it — not even an admin.
+A **personal** token belongs to you (choose **Me** when you create it). Only you can see it or revoke it — not even an admin.
 
-A **service** token belongs to the organization. Any admin can see and revoke it. Use one for
+A **service** token belongs to the organization (choose **The workspace**). Any admin can see and revoke it. Use one for
 shared infrastructure, so your CI does not stop working the day you change teams. Only admins and
 owners can create them.
 
@@ -79,7 +79,7 @@ you again and neither can support. If you lose it, revoke it and create another.
 
 ## Revoking
 
-Select **Revoke** on the token's row. It stops working on the next request — there is no
+Open the token and select **Revoke**. It stops working on the next request — there is no
 propagation delay and no cache to wait out.
 
 Removing a member from the organization also revokes every token they created.
