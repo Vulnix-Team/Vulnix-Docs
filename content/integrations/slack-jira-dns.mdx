@@ -1,0 +1,41 @@
+---
+title: Slack, Jira & DNS
+description: Hear about results in a channel, turn findings into issues, and verify domains in one click.
+---
+
+An owner or an admin connects these from **Integrations**. The page lists what is connected first,
+with anything that needs your attention on top. **Manage** opens everything about one connection:
+what it is connected to, what you can change, and how to disconnect it.
+
+## Slack
+
+**Connect** opens Slack, where you pick one channel. Repeat it for more, up to five in a workspace.
+
+A new channel hears when a pentest finishes or fails, when a PR review reaches a verdict, and when a
+re-test of a fix finishes. Open the channel under **Manage** to choose other events, send a test
+message, or remove it.
+
+Messages say what happened and how many findings there are. They never include what a finding is:
+that stays behind your Vulnix login.
+
+If the channel is archived or the app is removed from Slack, posting stops and your admins are told.
+Fix it in Slack, then choose **Turn on**.
+
+## Jira
+
+Available on the Startup plan and above, for Jira Cloud.
+
+After connecting, choose the project and the issue type new issues are created with. From then on, a
+finding has a **Create Jira issue** action. The issue carries the severity, where the problem is, how
+to fix it, and a link back. The proof stays in Vulnix.
+
+<Callout title="One direction">
+  Closing the Jira issue does not close the finding, and the other way round. A finding closes when
+  its fix passes a re-test.
+</Callout>
+
+## Vercel and Cloudflare
+
+Connect the one that hosts your DNS and Vulnix adds the
+[verification record](/concepts/domains-and-verification) for you and checks it, instead of you copying
+it by hand. Disconnecting changes nothing for domains that are already verified.
