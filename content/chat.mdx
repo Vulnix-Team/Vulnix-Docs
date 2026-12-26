@@ -1,10 +1,10 @@
 ---
 title: Chat
-description: Work with the agent directly — agree a plan first, then watch it test and steer as it goes.
+description: Work with the agent directly. Ask, watch it test, and steer as it goes.
 ---
 
 Chat is a conversation with the same agent that runs your pentests. You describe what you want
-looked at, agree a plan, and then watch the work happen and redirect it as it goes.
+looked at, then watch the work happen and redirect it as it goes.
 
 It's the right tool when you don't want a full scheduled pentest — a question about one endpoint,
 a hunch you want chased, a spec you want reviewed before it ships.
@@ -12,47 +12,34 @@ a hunch you want chased, a spec you want reviewed before it ships.
 {/* TODO screenshot: /docs-images/chat-overview.png — the Chat tab mid-run: conversation on the
     left, a tool card expanded, the composer with its scope chips visible. */}
 
-## Nothing starts until you approve a plan
-
-This is the part worth understanding, because it's different from how a pentest starts.
+## Starting a chat
 
 <Steps>
 
 <Step>
 
-**You describe the work.** In plain language — "check the checkout coupons for stacking and
-IDOR", "review this API spec for auth gaps".
+**Pick what it may test.** Open the scope menu in the message box and choose a whole asset, or any
+domain or repository of any asset. You can mix them.
 
 </Step>
 
 <Step>
 
-**Vulnix replies with a plan, or a question.** If the request is clear and inside your scope, you
-get a plan: what will be tested, how, and against which targets. If it's vague or points
-somewhere outside your verified targets, you get a question instead — and answering it is free.
-
-Nothing has been provisioned at this point. No testing environment exists yet, and nothing has
-been used.
+**Describe the work.** In plain language: "check the checkout coupons for stacking and IDOR",
+"review this API spec for auth gaps".
 
 </Step>
 
 <Step>
 
-**You approve.** Only then does Vulnix build an isolated testing environment and hand the agent
-the plan you agreed.
+**The agent starts.** Vulnix builds an isolated testing environment for the chat, which can take a
+few minutes the first time, and the agent gets to work. There is no plan to approve first. A
+question or a greeting just gets an answer. If the agent needs a decision from you, it asks in the
+conversation and waits.
 
 </Step>
 
 </Steps>
-
-<Callout title="Why the extra step">
-  A testing environment costs real time to start. Agreeing the work first means you
-  never spend usage on a run that was aimed at the wrong thing, and you always know what the agent was
-  asked to do before it starts doing it.
-</Callout>
-
-{/* TODO screenshot: /docs-images/chat-plan-card.png — a plan card in the conversation with its
-    Approve action. */}
 
 ## Scope comes first
 
@@ -63,27 +50,40 @@ pentest, with no exceptions made for the conversational format.
 - **Repositories** must be connected through the
   [GitHub integration](/integrations/github).
 
-You set this on the composer's scope chips before the first message. A chat with neither a domain
-nor a repository can't start, and a message that names a host outside your scope is refused
+One chat takes up to 100 domains and one repository. The scope is set before the first message and
+can't change after it: for another target, start a new chat. A domain you add to an asset later does
+not join a chat that already exists. A chat with neither a domain nor a repository can't start, and a message that names a host outside your scope is refused
 outright — the agent never sees it.
 
 Widening what a chat may reach means verifying a new domain, not rephrasing a message.
 
 ## Steering a run
 
-Once the agent is working, you can keep talking to it.
-
-- A message that fits the plan you approved is passed straight to the agent.
-- A message asking for genuinely different work gets a **new plan** to approve, rather than
-  quietly expanding the run you already agreed to.
-
-Two things to expect while it's working:
+Once the agent is working, you can keep talking to it. The button reads **Steer**, and your message
+goes straight to the agent. Two things to expect:
 
 - **Your message is queued, not instant.** The agent finishes the step it's on — a request in
   flight, a file being written — and picks your message up next. That's usually seconds, but a
   long step can make it a minute or two. The message shows as queued until the agent takes it.
 - **Stop is the real interrupt.** If you want the agent to drop what it's doing, use Stop rather
-  than sending another message.
+  than sending another message. Its work so far is kept, and your next message brings it back.
+
+## Quicker ways to ask
+
+- Type `/` at the start of the message box for ready-made requests (re-test a finding, show the
+  proof, explain it for a developer) and for actions such as a side question.
+- Type `@` to name one of the chat's findings or targets.
+- Select any part of an answer and press **Reply to this** to ask about just that part.
+- **Edit and send again** on one of your messages puts it back in the box. It goes out as a new
+  message; what the agent already did stays as it was.
+
+## Finding a chat again
+
+The list beside the conversation keeps your chats. Search looks through their names and what was said
+in them. **Pin** the ones you come back to, and rename or delete any of them from its menu.
+**Save as Markdown**, in the chat's own menu, downloads the whole conversation as a file.
+
+Chats are private to the person who started them.
 
 ## The other tabs
 
@@ -93,17 +93,29 @@ Two things to expect while it's working:
       description: "The conversation, the agent's live narration, and its tool activity as it works.",
       type: "tab",
     },
-    Agents: {
-      description: "The same agent trace you get on a pentest — a timeline of every agent, and what each one did.",
-      type: "tab",
-    },
     Findings: {
       description: "What this chat found, by severity.",
       type: "tab",
     },
     Files: {
-      description: "The agent's working directory — notes, scripts, captured requests and responses.",
-      type: "tab",
+      description: "The agent's working directory: notes, scripts, captured requests and responses.",
+      type: "Enterprise",
+    },
+    Insights: {
+      description: "What the agent reviewed and how far each area was covered.",
+      type: "Enterprise",
+    },
+    Network: {
+      description: "The HTTP requests the agent sent and the answers it got.",
+      type: "Enterprise",
+    },
+    Assets: {
+      description: "Hosts, services and endpoints the agent discovered on the way.",
+      type: "Enterprise",
+    },
+    Graph: {
+      description: "How what it found connects.",
+      type: "Enterprise",
     },
   }}
 />
@@ -111,9 +123,7 @@ Two things to expect while it's working:
 {/* TODO screenshot: /docs-images/chat-agents-and-files.png — the Agents trace and the Files tree,
     side by side or as two stacked crops. */}
 
-**Files is live only.** It reads the agent's working directory while the environment is running,
-so it's empty once a chat goes idle. Anything you want to keep, download while the chat is
-active.
+The tabs stay readable while a chat is paused: they show the workspace as it was last saved.
 
 ## Attachments
 
@@ -174,7 +184,7 @@ For context that stays true across every chat and every pentest, use
 
 ## Idle chats and resuming
 
-A chat that nobody is using has its testing environment torn down after about 30 minutes. The
+A chat that nobody is using has its testing environment torn down after about three minutes. The
 conversation, the findings and the agent's working directory are all kept — sending another
 message brings it back and the agent remembers where it was.
 
@@ -184,8 +194,8 @@ An idle chat costs nothing while it sits there. Resuming one pays a short start-
 
 Chat is its own part of your [plan](/billing-and-plans), separate from pentests: **it never uses a
 pentest.** Each plan includes a monthly amount of chat usage, measured by the model work the
-agent does for you: Startup $15 a month, Teams $100, Enterprise as agreed. Planning is
-free; once a plan is approved, everything the agent does counts toward the month's usage.
+agent does for you: Startup $15 a month, Teams $100, Enterprise as agreed. Everything
+the agent does counts toward the month's usage.
 
 The sidebar shows how much of the month is used, as a percentage, and you are told at 80%. A chat
 pack of $20, $50 or $100, bought in Billing, adds more on top: half its price in usage, used after
