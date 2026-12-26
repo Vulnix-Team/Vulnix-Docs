@@ -67,12 +67,13 @@ alone, that case is invisible; reading `verdict` over the API is what closes the
 
 `GET /pr-reviews` · scope `pr_reviews:read` · role `analyst`
 
-Every review in the organization, each with two fields beyond the object above:
+Every review in the organization, each with three fields beyond the object above:
 
 <TypeTable
   type={{
     repository_full_name: { type: "string | null", description: "`owner/name`, so you do not have to resolve `repository_id`." },
     findings_count: { type: "number", description: "Findings from this review." },
+    findings: { type: "object", description: "The same count by severity, such as `{ \"high\": 1 }`. Severities with none are left out." },
   }}
 />
 
