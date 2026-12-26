@@ -1,63 +1,40 @@
 ---
 title: Dashboard
-description: The analytics view of your organization's security posture over time.
+description: Where your workspace stands, and how it changes over time.
 ---
 
-`/dashboard` is where you land by default — a real-time view of posture across every scope, not
-just a single run.
+The dashboard is the first page you see after you sign in. It covers the whole workspace, not one
+pentest.
 
-![The client dashboard](/docs-images/dashboard-overview.png)
+![The dashboard: open findings, the security score, found and fixed over time](/docs-images/dashboard-overview.png)
 
-## What's on it
+## Where you stand
 
-<TypeTable
-  type={{
-    security_score: {
-      description: "A 0–100 gauge with a point-delta trend against the prior period",
-      type: "hero widget",
-    },
-    findings_over_time: {
-      description: "Severity-stacked weekly trend, filterable by Pentests / PR Reviews / All",
-      type: "chart",
-    },
-    open_vs_fixed: {
-      description: "How your backlog is actually moving",
-      type: "chart",
-    },
-    mttr: {
-      description: "Mean time to remediate, as a trend line",
-      type: "chart",
-    },
-    testing_activity: {
-      description: "A GitHub-style calendar heatmap of testing activity",
-      type: "chart",
-    },
-    cwe_distribution: {
-      description: "Which vulnerability classes show up most often",
-      type: "chart",
-    },
-    top_findings: {
-      description: "Your highest-severity open findings, surfaced first",
-      type: "list",
-    },
-    top_affected_assets: {
-      description: "Which domains or repositories carry the most open findings",
-      type: "list",
-    },
-  }}
-/>
+- **Open findings**: everything still open, split by severity. Click a severity to see those findings.
+- **Security score**: starts at 100, and every open finding takes some away: 20 for a critical, 10
+  for a high, 4 for a medium and 1 for a low. It shows up with your first finished pentest, and it
+  says how much it moved.
+- **Pentests**: how many you have run, and what is running now.
 
-## Time range
+## Found and fixed
 
-Every chart responds to the same range control, so you're always comparing the same window across
-widgets rather than reconciling mismatched date ranges by hand.
+Two lines over time: everything found, and how much of it is fixed. The space between them is what is
+not fixed. Point at a day, or use the arrow keys, to read it.
 
-## Workspaces without a plan
+**Fix rate** is how much of what was found in the range you picked is fixed. **Time to fix** is the
+average for everything fixed so far.
 
-<Callout type="warn" title="Full detail on critical/high findings requires a plan">
-  On a workspace from the old Free plan, a critical or high severity entry in **Top Findings** or the
-  exploitability list shows its severity and status, but the title and CVE are shown as a
-  redacted placeholder rather than the real value — this is intentional gating, not a rendering
-  issue. Every other widget, and every medium/low/info finding, is shown in full regardless of
-  plan.
-</Callout>
+You can look at 7, 30 or 90 days, or everything.
+
+## The rest of the page
+
+- **Recent pentests**: your last five, and what each one proved.
+- **Where they are**: the domains and repositories with the most open findings. One shows up once it
+  has two.
+- **Kinds of weakness**: what is behind your open findings. A kind that keeps coming back is worth
+  fixing at its root.
+- **Your API key**: make a key for your CI or scripts. A new key is shown once, so copy it then. See
+  [Authentication](/api/authentication).
+- **Newest vulnerabilities**: the latest published CVEs, with a search over all of them. This list is
+  about the web in general; it does not mean one of them affects you. *Detection* marks the ones Vulnix
+  has a check for.
