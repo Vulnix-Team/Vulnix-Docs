@@ -47,7 +47,7 @@ not start them.
     "status: completed, verdict: passed": { description: "Ran, found nothing. Safe to merge as far as Vulnix is concerned." },
     "status: completed, verdict: failed": { description: "Ran, found something. Fetch the findings." },
     "status: completed, verdict: inconclusive": { description: "Ran but could not reach a judgment — commonly a diff it could not meaningfully analyze. Not a pass." },
-    "status: failed": { description: "The review itself broke. `verdict` stays null. Not a pass either." },
+    "status: failed": { description: "The review itself broke. `verdict` stays null, and the check on GitHub is neutral and says not reviewed. Not a pass either." },
   }}
 />
 
