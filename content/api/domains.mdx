@@ -177,7 +177,7 @@ untested — which is usually where the interesting findings are.
 
 <Callout type="warn" title="Secrets are write-only">
   `password` and `totp_secret` are accepted on create and **never returned** by any endpoint.
-  They are encrypted at rest and only ever decrypted inside the sandbox at run time. There is
+  They are stored encrypted, and decrypted when a run that needs them starts. There is
   no way to read a stored credential back through the API — if you lose it, replace it.
 </Callout>
 

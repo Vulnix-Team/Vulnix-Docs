@@ -14,16 +14,16 @@ Every run executes in its own dedicated sandbox, torn down when the run ends:
 <TypeTable
   type={{
     network: {
-      description: "Default-deny egress, with an explicit allow-rule scoped only to your target's own address range — the agent cannot reach anything else",
-      type: "per-run NetworkPolicy",
+      description: "A run can reach the public internet, because it has to reach your target. Rules that keep it away from private networks are set up, but not fully proven yet, so do not count on them",
+      type: "public internet",
     },
     credentials: {
       description: "Injected as a Kubernetes Secret scoped to that one run and deleted when it ends",
       type: "per-run Secret",
     },
     limits: {
-      description: "A hard CPU/memory limit and a wall-clock deadline, so a run can never run away with shared infrastructure",
-      type: "resource + time limits",
+      description: "Hard CPU and memory limits, and a run that stops making progress is ended",
+      type: "resource limits",
     },
   }}
 />
@@ -37,16 +37,17 @@ Every run executes in its own dedicated sandbox, torn down when the run ends:
 
 <Accordions type="single">
   <Accordion title="Test-user credentials and custom headers">
-    Encrypted at rest, decrypted only inside the sandbox for the run that needs them, and
-    injected as a per-run Secret — never baked into an image, never logged.
+    Test account passwords and two-factor keys are stored encrypted, with the keys held apart in a
+    secrets vault. When a run starts, the ones it needs are decrypted and handed to its sandbox as
+    a one-off Secret, deleted when it ends. Custom headers go to the run you enter them for in the same way.
   </Accordion>
   <Accordion title="DNS provider connections (Cloudflare, Vercel)">
     OAuth access/refresh tokens are encrypted at rest with the same mechanism used for test-user
     credentials — the same sensitivity class, the same protection.
   </Accordion>
   <Accordion title="Your GitHub connection">
-    The GitHub App is scoped to only the repositories you explicitly track — installing it does
-    not grant Vulnix access to your full account.
+    The GitHub App can reach the repositories you grant it when you install it on GitHub. Choose
+    **Only select repositories** there to limit it, and change that at any time.
   </Accordion>
 </Accordions>
 
@@ -56,12 +57,13 @@ Every run executes in its own dedicated sandbox, torn down when the run ends:
   [Roles & Access](/platform/roles-and-access)).
 - **Staff access**: a fully separate portal, gated by mandatory two-factor authentication with no
   grace period — staff cannot sign in without it, ever.
-- **Every staff action is audit-logged** — who, what, and when.
+- **Staff access is audit-logged**: who opened a customer's workspace, test, chat or chat file, or
+  changed anything in it, and when.
 
 ## What's not built yet
 
 We'd rather tell you plainly than let you assume: there is no independent, hardware-level
-virtualization boundary around a run's sandbox today — isolation is enforced at the container,
-network, and credential-scope level described above, not a separate virtual machine per run.
+virtualization boundary around a run's sandbox today — isolation is enforced at the container
+and credential level described above, not a separate virtual machine per run.
 If that boundary matters to your specific threat model, talk to us before running Vulnix against
 a target where it's a hard requirement.

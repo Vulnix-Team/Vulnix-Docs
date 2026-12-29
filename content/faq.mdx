@@ -29,8 +29,8 @@ the new plan's full price for a fresh billing cycle (no proration).
 </Accordion>
 
 <Accordion title="What happens to my credentials during a run?">
-Test-user credentials and custom headers are encrypted at rest and only decrypted inside that
-run's own isolated sandbox — see [Security & Trust](/security-and-trust) for the full
+Test account passwords are stored encrypted. When a run starts, the ones it needs are decrypted and
+handed to that run's own sandbox, and deleted from it at the end. See [Security & Trust](/security-and-trust) for the full
 picture.
 </Accordion>
 
