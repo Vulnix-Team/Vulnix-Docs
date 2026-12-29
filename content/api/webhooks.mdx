@@ -167,13 +167,15 @@ not finish, so there is no count to report. `null` is deliberate; `0` would clai
   "finding_id": "01M2…",
   "attempt_id": "01M2…",
   "outcome": "confirmed_fixed",
+  "fixed_in_code": false,
   "finding_status": "fixed",
   "severity": "high"
 }
 ```
 
 `outcome` is `confirmed_fixed`, `still_vulnerable`, or `inconclusive`. Only `confirmed_fixed` moves
-the finding to `fixed`. A fix that is in your code but was not seen working on your live site is `inconclusive`.
+the finding to `fixed`. A fix that is in your code but was not seen working on your live site is `inconclusive`
+with `fixed_in_code` set to `true`. When a check moves the finding to another status, `finding.status_changed` is sent too.
 
 </Accordion>
 <Accordion title="domain.verified">
