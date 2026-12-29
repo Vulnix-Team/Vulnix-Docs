@@ -17,23 +17,23 @@
     "fumadocs-mdx": "^15.4.0",
     "fumadocs-ui": "^16.15.9",
     "lucide-react": "^1.24.0",
-    "next": "^16.4.3",
+    "next": "^16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-force-graph-2d": "^1.29.1",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.13",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.2",
     "@types/d3-force": "^3.0.10",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.3",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.2",
     "typescript": "^5",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.177.0"
   }
 }
