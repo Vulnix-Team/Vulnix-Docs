@@ -80,6 +80,11 @@ Don't just trust that a fix worked — **Validate Fix** is a separate, narrowly-
 replays the *exact original exploit* against just that finding's asset, confirming the fix
 actually holds before you close it out. This isn't a status toggle; it's a real re-test.
 
+For a finding in your source code, Vulnix reads the code on your default branch again. If the code is fixed and the
+project also has a live site, the result is **Fixed in code, not confirmed live** and the finding stays as it was, because
+the fix may not be deployed yet. Once it is, run Validate Fix again or mark the finding fixed yourself. A project with only
+a repository closes the finding right away.
+
 </Step>
 <Step>
 
