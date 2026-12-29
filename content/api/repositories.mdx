@@ -73,19 +73,36 @@ issued.
 </Step>
 
 <Step>
+### Confirm the GitHub account
+
+`POST /repositories/connect/authorize` · scope `repositories:write` · role `admin`
+
+```json
+{ "state": "…" }
+```
+
+```json
+{ "authorize_url": "https://github.com/login/oauth/authorize?client_id=…&state=…" }
+```
+
+Send the same user to `authorize_url`. GitHub returns them with a one-time `code` and the same `state`.
+</Step>
+
+<Step>
 ### Claim the installation
 
 `POST /repositories/connect` · scope `repositories:write` · role `admin` · returns `201`
 
 ```json
-{ "installation_id": "48210991", "state": "…" }
+{ "installation_id": "48210991", "state": "…", "code": "…" }
 ```
 
 ```json
 { "installation_id": "48210991" }
 ```
 
-A `state` that does not match returns `422 invalid_github_connect_state`. An installation
+A `state` that does not match returns `422 invalid_github_connect_state`. If the GitHub account that approved the
+`code` cannot reach the installation, the call returns `403 github_installation_authorization_required`. An installation
 already claimed by another organization returns `409 github_installation_already_claimed`.
 </Step>
 

@@ -31,7 +31,7 @@ when. A [run](/api/runs) always executes against one scope, so a scope is what y
     testing_window_start: { type: "string | null", description: "Time of day testing may begin." },
     testing_window_end: { type: "string | null", description: "Time of day testing must stop." },
     testing_window_timezone: { type: "string | null", description: "IANA zone the window is expressed in." },
-    safe_mode: { type: "boolean", description: "Defaults to `true` — destructive techniques are held back." },
+    safe_mode: { type: "boolean", description: "Stored for compatibility. It does not change how a pentest runs." },
     scope_enabled: { type: "boolean", description: "Attack-surface monitoring switch. Unrelated to whether a run may start." },
     notify_email_on_completion: { type: "boolean", description: "Email when a run on this scope finishes." },
     notify_email_cc: { type: "array", description: "Extra addresses to copy." },
@@ -209,7 +209,7 @@ Sparse — send only what you are changing. Invalid combinations return
     testing_window_start: { type: "string | null", description: "Time of day, e.g. `02:00`." },
     testing_window_end: { type: "string | null", description: "Time of day." },
     testing_window_timezone: { type: "string | null", description: "IANA zone, e.g. `Europe/Berlin`." },
-    safe_mode: { type: "boolean | null", description: "Hold back destructive techniques." },
+    safe_mode: { type: "boolean | null", description: "Stored for compatibility. It does not change how a pentest runs." },
   }}
 />
 
